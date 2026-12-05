@@ -1,0 +1,40 @@
+{
+  "id": "./school-teacher.html",
+  "start_url": "./school-teacher.html",
+  "scope": "./",
+  "name": "منصة الواجبات - المعلمون",
+  "short_name": "المعلمون",
+  "description": "تطبيق إدارة الواجبات للمعلمين",
+  "display": "standalone",
+  "background_color": "#f093fb",
+  "theme_color": "#f093fb",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

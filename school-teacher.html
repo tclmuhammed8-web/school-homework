@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>واجبات المدرسة - المعلمون</title>
+    <link rel="manifest" href="manifest-teacher.json">
+    <meta name="theme-color" content="#9b59b6">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="المعلمون">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-weight: 700;
+            font-size: 24px;
+            -webkit-text-stroke: 0.4px;
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        .school-logo { display: flex; justify-content: center; margin-bottom: 15px; }
+        .school-logo svg { width: 160px; height: 160px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3)); }
+        .header h1 { font-size: 2.2em; margin-bottom: 5px; font-weight: 700; }
+        .header .year { font-size: 1.3em; opacity: 0.95; margin-bottom: 5px; font-weight: 700; }
+        .header .motto { font-size: 1.2em; opacity: 0.85; font-style: normal; font-weight: 700; }
+        .login-section { padding: 40px; text-align: center; }
+        .login-box {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .login-box h2 { color: #8e44ad; margin-bottom: 20px; font-size: 1.6em; font-weight: 700; }
+        .input-group { margin-bottom: 20px; text-align: right; }
+        .input-group label { display: block; margin-bottom: 8px; color: #333; font-weight: 700; font-size: 1.1em; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 24px;
+            font-family: 'Noto Naskh Arabic', serif;
+            font-weight: 700;
+        }
+        .input-group textarea { min-height: 100px; resize: vertical; }
+        .btn {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Noto Naskh Arabic', serif;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: 700;
+            font-family: 'Noto Naskh Arabic', serif;
+            margin-top: 10px;
+        }
+        .btn-delete:hover { background: #c82333; }
+        .main-content { display: none; padding: 30px; }
+        .nav-tabs { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 14px 24px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Noto Naskh Arabic', serif;
+        }
+        .tab-btn.active { background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #333; font-weight: 700; font-size: 1.1em; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 24px;
+            font-family: 'Noto Naskh Arabic', serif;
+            font-weight: 700;
+        }
+        .form-group textarea { min-height: 100px; resize: vertical; }
+        .homework-list { display: grid; gap: 20px; }
+        .homework-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-right: 4px solid #8e44ad;
+        }
+        .homework-card h3 { color: #8e44ad; margin-bottom: 10px; font-size: 1.4em; font-weight: 700; }
+        .homework-card p { margin: 8px 0; color: #555; font-size: 1.1em; font-weight: 700; }
+        .homework-card img { max-width: 100%; border-radius: 8px; margin-top: 10px; }
+        .filter-section { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-section select { padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 24px; font-family: 'Noto Naskh Arabic', serif; font-weight: 700; }
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        .online-parents-widget {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #2e7d32;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 22px;
+            font-family: 'Noto Naskh Arabic', serif;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+            border: 1px solid #a5d6a7;
+        }
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #4caf50;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        .online-badge {
+            background: #ff9800;
+            color: white;
+            border-radius: 50%;
+            min-width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            font-weight: 700;
+            padding: 0 6px;
+        }
+        h2 { font-size: 1.6em; font-weight: 700; margin-bottom: 15px; font-family: 'Noto Naskh Arabic', serif; }
+        #installBtn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Noto Naskh Arabic', serif;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <button id="installBtn">📲 تثبيت التطبيق</button>
+    <div class="container">
+        <div class="header">
+            <div class="online-parents-widget">
+                <span class="pulse-dot"></span>
+                <span>متصل الآن:</span>
+                <span id="onlineCount" class="online-badge">0</span>
+            </div>
+            <div class="school-logo">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="100" y1="15" x2="100" y2="60" stroke="#8B4513" stroke-width="4"/>
+                    <circle cx="100" cy="13" r="4" fill="#FFD700"/>
+                    <g>
+                        <rect x="102" y="18" width="55" height="12" fill="#CE1126"/>
+                        <rect x="102" y="30" width="55" height="12" fill="#FFFFFF"/>
+                        <rect x="102" y="42" width="55" height="12" fill="#000000"/>
+                        <text x="129" y="41" text-anchor="middle" fill="#007A3B" font-size="11" font-weight="bold" font-family="serif">الله أكبر</text>
+                    </g>
+                    <polygon points="40,90 100,55 160,90" fill="#D2691E" stroke="#8B4513" stroke-width="2"/>
+                    <rect x="45" y="90" width="110" height="80" fill="#F4E4C1" stroke="#8B4513" stroke-width="2"/>
+                    <rect x="55" y="95" width="10" height="70" fill="#FFFFFF" stroke="#8B4513"/>
+                    <rect x="95" y="95" width="10" height="70" fill="#FFFFFF" stroke="#8B4513"/>
+                    <rect x="135" y="95" width="10" height="70" fill="#FFFFFF" stroke="#8B4513"/>
+                    <rect x="85" y="125" width="30" height="45" fill="#8B4513"/>
+                    <circle cx="110" cy="148" r="2" fill="#FFD700"/>
+                    <rect x="65" y="110" width="12" height="15" fill="#4FC3F7" stroke="#8B4513"/>
+                    <rect x="123" y="110" width="12" height="15" fill="#4FC3F7" stroke="#8B4513"/>
+                    <rect x="35" y="170" width="130" height="10" fill="#8B4513"/>
+                    <circle cx="100" cy="75" r="8" fill="#FFFFFF" stroke="#8B4513" stroke-width="2"/>
+                    <line x1="100" y1="75" x2="100" y2="70" stroke="#000" stroke-width="1.5"/>
+                    <line x1="100" y1="75" x2="104" y2="75" stroke="#000" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <h1 id="schoolNameDisplay">اسم المدرسة</h1>
+            <p class="year" id="academicYearDisplay">العام الدراسي</p>
+            <p class="motto" id="mottoDisplay">العبارة</p>
+        </div>
+
+        <div class="main-content" id="mainContent">
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="showTab('addHomework', this)">✍️ إضافة واجب جديد</button>
+                <button class="tab-btn" onclick="showTab('viewHomework', this)">📚 عرض الواجبات</button>
+            </div>
+
+            <div id="addHomework" class="tab-content active">
+                <div class="success-message" id="successMessage">✅ تم نشر الواجب ويظهر فوراً لدى الجميع!</div>
+                <h2>إضافة واجب جديد</h2>
+                <div class="form-group">
+                    <label>الصف</label>
+                    <select id="homeworkGrade"><option value="">اختر الصف</option></select>
+                </div>
+                <div class="form-group">
+                    <label>الشعبة</label>
+                    <select id="homeworkSection">
+                        <option value="">اختر الشعبة</option>
+                        <option value="أ">أ</option>
+                        <option value="ب">ب</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المادة</label>
+                    <input type="text" id="homeworkSubject" placeholder="أدخل اسم المادة">
+                </div>
+                <div class="form-group">
+                    <label>التاريخ</label>
+                    <input type="date" id="homeworkDate">
+                </div>
+                <div class="form-group">
+                    <label>الواجب</label>
+                    <textarea id="homeworkContent" placeholder="اكتب تفاصيل الواجب"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>إرفاق صورة (اختياري)</label>
+                    <input type="file" id="homeworkFile" accept="image/*">
+                </div>
+                <button class="btn" onclick="publishHomework()">📤 نشر الواجب</button>
+            </div>
+
+            <div id="viewHomework" class="tab-content">
+                <h2>📚 عرض جميع الواجبات</h2>
+                <div class="filter-section">
+                    <select id="filterGrade" onchange="filterHomework()"><option value="">كل الصفوف</option></select>
+                    <select id="filterSection" onchange="filterHomework()">
+                        <option value="">كل الشعب</option>
+                        <option value="أ">أ</option>
+                        <option value="ب">ب</option>
+                    </select>
+                </div>
+                <div class="homework-list" id="homeworkList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCoeoeryquG2C9I4BDWRc234RS6Woiq-jo",
+            authDomain: "school-homework-1869f.firebaseapp.com",
+            databaseURL: "https://school-homework-1869f-default-rtdb.firebaseio.com",
+            projectId: "school-homework-1869f",
+            storageBucket: "school-homework-1869f.firebasestorage.app",
+            messagingSenderId: "818718242703",
+            appId: "1:818718242703:web:acd02e696b72d38b97bdfa"
+        };
+
+        const GRADE_NAMES = ['الصف الاول', 'الصف الثاني', 'الصف الثالث', 'الصف الرابع', 'الصف الخامس', 'الصف السادس'];
+        let db = null;
+        let allHomeworks = [];
+        let currentSettings = {};
+
+        try {
+            firebase.initializeApp(firebaseConfig);
+            db = firebase.database();
+
+            db.ref('online_parents').on('value', (snap) => {
+                const c = snap.numChildren();
+                const el = document.getElementById('onlineCount');
+                el.innerText = c;
+                el.style.background = c > 0 ? '#4caf50' : '#ff9800';
+            });
+
+            db.ref('settings').on('value', (snap) => {
+                currentSettings = snap.val() || {};
+                updateHeader();
+            });
+
+            db.ref('homeworks').on('value', (snap) => {
+                allHomeworks = [];
+                snap.forEach(child => {
+                    allHomeworks.push({ key: child.key, ...child.val() });
+                });
+                allHomeworks.sort((a, b) => (b.id || 0) - (a.id || 0));
+                filterHomework();
+            });
+        } catch (error) {
+            console.error('Firebase error:', error);
+        }
+
+        function updateHeader() {
+            document.getElementById('schoolNameDisplay').innerText = currentSettings.schoolName || 'اسم المدرسة';
+            document.getElementById('academicYearDisplay').innerText = 'العام الدراسي: ' + (currentSettings.academicYear || '');
+            document.getElementById('mottoDisplay').innerText = currentSettings.motto || '';
+        }
+
+        function populateGrades() {
+            ['homeworkGrade', 'filterGrade'].forEach(id => {
+                const sel = document.getElementById(id);
+                sel.innerHTML = id === 'filterGrade' ? '<option value="">كل الصفوف</option>' : '<option value="">اختر الصف</option>';
+                GRADE_NAMES.forEach(g => {
+                    sel.innerHTML += `<option value="${g}">${g}</option>`;
+                });
+            });
+        }
+
+        function teacherLogin() {
+            document.getElementById('mainContent').style.display = 'block';
+            populateGrades();
+        }
+        teacherLogin();
+
+        function showTab(tabName, btn) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function publishHomework() {
+            const homework = {
+                id: Date.now(),
+                grade: document.getElementById('homeworkGrade').value,
+                section: document.getElementById('homeworkSection').value,
+                subject: document.getElementById('homeworkSubject').value,
+                date: document.getElementById('homeworkDate').value,
+                content: document.getElementById('homeworkContent').value,
+                file: null
+            };
+
+            if (!homework.grade || !homework.subject || !homework.content) {
+                alert('⚠️ يرجى تعبئة الحقول المطلوبة');
+                return;
+            }
+
+            const fileInput = document.getElementById('homeworkFile');
+            if (fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    homework.file = e.target.result;
+                    sendToFirebase(homework);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                sendToFirebase(homework);
+            }
+        }
+
+        function sendToFirebase(homework) {
+            db.ref('homeworks').push(homework).then(() => {
+                document.getElementById('successMessage').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 3000);
+                document.getElementById('homeworkGrade').value = '';
+                document.getElementById('homeworkSection').value = '';
+                document.getElementById('homeworkSubject').value = '';
+                document.getElementById('homeworkDate').value = '';
+                document.getElementById('homeworkContent').value = '';
+                document.getElementById('homeworkFile').value = '';
+            });
+        }
+
+        function deleteHomework(key) {
+            if (confirm('⚠️ هل أنت متأكد من حذف هذا الواجب؟')) {
+                db.ref('homeworks/' + key).remove().then(() => {
+                    alert('✅ تم حذف الواجب');
+                });
+            }
+        }
+
+        function filterHomework() {
+            const grade = document.getElementById('filterGrade')?.value || '';
+            const section = document.getElementById('filterSection')?.value || '';
+            let list = allHomeworks;
+            if (grade) list = list.filter(h => h.grade === grade);
+            if (section) list = list.filter(h => h.section === section);
+            displayHomeworks(list);
+        }
+
+        function displayHomeworks(homeworks) {
+            const list = document.getElementById('homeworkList');
+            if (homeworks.length === 0) {
+                list.innerHTML = '<p style="text-align:center;color:#999;">لا توجد واجبات</p>';
+                return;
+            }
+            list.innerHTML = homeworks.map(h => `
+                <div class="homework-card">
+                    <h3>📖 ${h.subject}</h3>
+                    <p><strong>الصف:</strong> ${h.grade} | <strong>الشعبة:</strong> ${h.section}</p>
+                    <p><strong>التاريخ:</strong> ${h.date}</p>
+                    <p><strong>الواجب:</strong> ${h.content}</p>
+                    ${h.file ? `<img src="${h.file}" alt="مرفق">` : ''}
+                    <button class="btn-delete" onclick="deleteHomework('${h.key}')">🗑️ حذف الواجب</button>
+                </div>
+            `).join('');
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(function(registration) { console.log('SW registered'); })
+                    .catch(function(error) { console.log('SW error:', error); });
+            });
+        }
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('installBtn');
+            installBtn.style.display = 'block';
+            installBtn.onclick = () => {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') { console.log('Accepted'); }
+                    installBtn.style.display = 'none';
+                });
+            };
+        });
+    </script>
+</body>
+</html>
